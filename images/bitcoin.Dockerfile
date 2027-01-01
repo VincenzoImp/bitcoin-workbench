@@ -1,6 +1,6 @@
 # Bitcoin Core's official release binaries, used only when enough of the
 # builders listed in bitcoin-core/guix.sigs signed their checksums.
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS verify
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS verify
 ARG VERSION=32.1
 ARG GUIX_SIGS=3edb056457ae6ae698caa2e85c8c3ad636372471
 ARG MIN_SIGNATURES=5
@@ -25,7 +25,7 @@ RUN set -eu; \
     tar -xzf "$file"; \
     install -D -t /out "bitcoin-$VERSION/bin/bitcoind" "bitcoin-$VERSION/bin/bitcoin-cli"
 
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 COPY --from=verify /out/ /usr/local/bin/
 COPY node-start /usr/local/bin/node-start
 RUN useradd --system --uid 1000 --home-dir /data bitcoin && install -d -o bitcoin -g bitcoin /data
