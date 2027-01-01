@@ -81,7 +81,7 @@ services:
   mempool-api:
     <<: *service
     profiles: [explorer]
-    image: mempool/backend:v3.3.2@sha256:c358a20591285f77fb11e6f2502441e6b15bc7dd8282433e09bfd948b8ab0aa8
+    image: mempool/backend:v3.3.3@sha256:04d5c2d3915c298dbee68a9ca658b93151ddaa1759624086f12209f73f1ea052
     environment:
       MEMPOOL_NETWORK: "${MEMPOOL_NETWORK:-mainnet}"
       MEMPOOL_BACKEND: electrum
