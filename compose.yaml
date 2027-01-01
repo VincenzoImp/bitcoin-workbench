@@ -116,7 +116,7 @@ services:
   mempool-web:
     <<: *service
     profiles: [explorer]
-    image: mempool/frontend:v3.3.2@sha256:83c5d1e20cd4fad358584f5921ca547d69ab80162d0e2f3138c2d142a91dbadd
+    image: mempool/frontend:v3.3.3@sha256:49aec869015fabe7b913b1bd27d1b91e680b90ace1ef27634e26452ca5a90082
     environment:
       FRONTEND_HTTP_PORT: "8080"
       BACKEND_MAINNET_HTTP_HOST: mempool-api
